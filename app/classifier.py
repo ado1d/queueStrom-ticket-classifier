@@ -100,8 +100,9 @@ def assess_severity(case_type: str, message: str) -> str:
 
     # Generic critical-boost keywords (case_type specific weighting is implicit
     # via which keywords are common in each bucket).
-    if RULES.severity_boost.search(message):
+    if RULES.severity_boost.search(message) or RULES.severity_boost_bn.search(message):
         severity = bump_severity(severity, "critical")
+
 
     # Numeric amount threshold for transfer / payment issues.
     if case_type in {"wrong_transfer", "payment_failed"}:
